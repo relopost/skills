@@ -1,6 +1,8 @@
 # ReloPost Agent Skills
 
-Use ReloPost to check posts against platform requirements, save drafts in an authorized workspace, and request approval for a specific post.
+[简体中文](README.zh-CN.md)
+
+Check social posts against platform requirements, send drafts for team approval, and track publication results with ReloPost.
 
 ## Install the skill
 
@@ -18,10 +20,12 @@ Install the CLI with npm. Then run the sample from a local copy of this reposito
 
 ```sh
 npm install --global @relopost/mcp
-sh examples/preflight.sh
+relopost doctor --json
+relopost platforms --region global --media-type video
+relopost preflight examples/tiktok-draft.json
 ```
 
-The example checks a sample Xiaohongshu draft. Look for `valid: true` and a `requestHash` in the JSON result. For a self-hosted ReloPost instance, set `RELOPOST_MCP_URL` before running the commands.
+The example checks the fields for a TikTok video draft. Look for `valid: true` and a `requestHash` in the JSON result. It runs without uploading a video or publishing a post. For a self-hosted ReloPost instance, set `RELOPOST_MCP_URL` before running the commands. The [Chinese guide](README.zh-CN.md) includes a Xiaohongshu image-and-text example.
 
 See the [ReloPost publishing skill](skills/relopost-publish/SKILL.md) for workspace authorization, draft submission, and publication approval.
 
